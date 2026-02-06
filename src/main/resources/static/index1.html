@@ -1,0 +1,137 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSI Church Administration System – API Key & Security Policy</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Roboto, Arial, sans-serif;
+      background-color: #f4f6f8;
+      color: #333;
+      line-height: 1.6;
+    }
+    header {
+      background-color: #1a237e;
+      color: #ffffff;
+      padding: 24px 40px;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 26px;
+    }
+    header p {
+      margin: 4px 0 0;
+      font-size: 14px;
+      opacity: 0.9;
+    }
+    main {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+    section {
+      background: #ffffff;
+      padding: 24px 28px;
+      margin-bottom: 24px;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    }
+    section h2 {
+      margin-top: 0;
+      color: #1a237e;
+    }
+    pre {
+      background: #f1f1f1;
+      padding: 14px;
+      border-radius: 6px;
+      overflow-x: auto;
+      font-size: 14px;
+    }
+    ul {
+      padding-left: 20px;
+    }
+    .warning {
+      background: #fdecea;
+      border-left: 6px solid #d32f2f;
+      padding: 14px;
+      border-radius: 6px;
+      color: #b71c1c;
+      margin-top: 10px;
+    }
+    .success {
+      background: #e8f5e9;
+      border-left: 6px solid #2e7d32;
+      padding: 16px;
+      border-radius: 6px;
+      color: #1b5e20;
+      font-weight: 500;
+    }
+    footer {
+      background-color: #1a237e;
+      color: #ffffff;
+      text-align: center;
+      padding: 16px;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body><header>
+  <h1>CSI Church Administration System</h1>
+  <p>API Key &amp; Security Policy</p>
+</header><main>  <section>
+    <h2>Overview</h2>
+    <p>
+      The CSI Church Administration System follows strict security standards to protect
+      member data, administrative access, and internal services. All API keys and
+      credentials are managed securely.
+    </p>
+  </section>  <section>
+    <h2>What Is an API Key?</h2>
+    <p>
+      An API key is a confidential token used to authenticate and authorize access to
+      backend services such as authentication, maps, and integrations.
+    </p>
+    <div class="warning">
+      API keys must never be exposed in frontend code or public repositories.
+    </div>
+  </section>  <section>
+    <h2>CSI Security Policy (Antigravity Prompt)</h2>
+    <pre>
+Security and confidentiality are mandatory.
+API keys must be loaded only from environment variables.
+Do not expose keys in frontend code, logs, or error messages.
+Follow least-privilege access at all times.
+    </pre>
+  </section>  <section>
+    <h2>Backend Usage (Java – Spring Boot)</h2>
+    <p>API keys are stored in environment variables and injected securely.</p>
+    <pre>
+export CSI_API_KEY=your-secret-keycsi.api.key=${CSI_API_KEY}
+
+@Value("${csi.api.key}") private String apiKey; </pre>
+
+  </section>  <section>
+    <h2>Frontend Usage</h2>
+    <p>
+      Frontend applications never store secret keys. Only public configuration values
+      such as API base URLs are allowed.
+    </p>
+    <pre>
+VITE_API_BASE_URL=https://api.csi-church.org
+    </pre>
+  </section>  <section>
+    <h2>What Is Not Allowed</h2>
+    <ul>
+      <li>Hardcoding API keys</li>
+      <li>Committing secrets to GitHub</li>
+      <li>Logging sensitive values</li>
+      <li>Storing secrets in React apps</li>
+    </ul>
+  </section>  <section class="success">
+    Security First: This system is designed for long-term, secure use by CSI churches
+    and institutions.
+  </section></main><footer>
+  © 2026 Church of South India – All Rights Reserved
+</footer></body>
+</html>
